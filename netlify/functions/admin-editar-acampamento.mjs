@@ -6,6 +6,8 @@ import {
 } from "../lib/admin-auth.mjs";
 
 
+import { validarPeriodo } from "../lib/datas-acampamento.mjs";
+
 const db = getDatabase();
 
 
@@ -88,6 +90,11 @@ export default async (req, context) => {
 
         const dataFim =
             String(dados.dataFim || "");
+
+        const inscricaoInicio = String(dados.inscricaoInicio || "");
+        const inscricaoFim = String(dados.inscricaoFim || "");
+        const erroPeriodo = validarPeriodo(dataInicio, dataFim, inscricaoInicio, inscricaoFim);
+        if (erroPeriodo) return Response.json({ erro: erroPeriodo }, { status: 400 });
 
         const status =
             String(dados.status || "");
@@ -188,6 +195,9 @@ export default async (req, context) => {
 
                     data_fim =
                         ${dataFim},
+
+                    data_inscricao_inicio = ${inscricaoInicio},
+                    data_inscricao_fim = ${inscricaoFim},
 
                     status =
                         ${status},

@@ -88,12 +88,13 @@ export default async (req) => {
         const resultadoItem = await client.query(
             `
             SELECT
-                id,
-                quantidade_necessaria::double precision
-                    AS quantidade_necessaria
-            FROM itens_doacao
-            WHERE id = $1
-            FOR UPDATE
+                i.id,
+                i.quantidade_necessaria::double precision AS quantidade_necessaria
+            FROM itens_doacao i
+            JOIN acampamentos a ON a.id = i.acampamento_id
+            JOIN acampamentos_situacao s ON s.id = a.id
+            WHERE i.id = $1 AND s.doacoes_abertas
+            FOR UPDATE OF i, a
             `,
             [itemId]
         );
@@ -104,7 +105,7 @@ export default async (req) => {
             await client.query("ROLLBACK");
 
             return Response.json(
-                { erro: "Item não encontrado." },
+                { erro: "Item não encontrado ou doações encerradas." },
                 { status: 404 }
             );
 

@@ -40,6 +40,8 @@ export default async (req) => {
         // BUSCAR ACAMPAMENTOS ABERTOS
         // =================================================
 
+        const somenteHome = new URL(req.url).searchParams.get("home") === "1";
+
         const acampamentos =
             await db.sql`
 
@@ -60,6 +62,24 @@ export default async (req) => {
 
                     data_fim::text
                         AS data_fim,
+
+
+                    abertura_inscricoes::text AS data_inscricao_inicio,
+
+
+                    fechamento_inscricoes::text AS data_inscricao_fim,
+
+
+                    situacao_publica,
+
+
+                    inscricoes_abertas,
+
+
+                    doacoes_abertas,
+
+
+                    exibir_home,
 
 
                     valor_completo
@@ -86,15 +106,17 @@ export default async (req) => {
                     status
 
 
-                FROM acampamentos
+                FROM acampamentos_situacao
 
 
-                WHERE status =
-                    'aberto'
+                WHERE status <> 'rascunho'
+                    AND (NOT ${somenteHome}::boolean OR exibir_home)
 
 
                 ORDER BY
 
+                    CASE WHEN situacao_publica IN ('finalizado', 'encerrado') THEN 1 ELSE 0 END,
+                    CASE WHEN situacao_publica IN ('finalizado', 'encerrado') THEN data_fim END DESC,
                     data_inicio ASC,
 
                     criado_em DESC
@@ -116,7 +138,8 @@ export default async (req) => {
 
             },
             {
-                status: 200
+                status: 200,
+                headers: { "Cache-Control": "no-store" }
             }
         );
 

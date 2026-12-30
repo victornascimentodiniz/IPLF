@@ -58,6 +58,18 @@ export default async (req) => {
                         data_fim::text
                             AS data_fim,
 
+                        abertura_inscricoes::text AS data_inscricao_inicio,
+
+                        fechamento_inscricoes::text AS data_inscricao_fim,
+
+                        situacao_publica,
+
+                        inscricoes_abertas,
+
+                        doacoes_abertas,
+
+                        exibir_home,
+
                         status,
 
                         valor_completo
@@ -76,13 +88,12 @@ export default async (req) => {
 
                         foto_key
 
-                    FROM acampamentos
+                    FROM acampamentos_situacao
 
                     WHERE id =
                         ${id}
 
-                    AND status =
-                        'aberto'
+                    AND status <> 'rascunho'
 
                     LIMIT 1
 
@@ -105,6 +116,18 @@ export default async (req) => {
                         data_fim::text
                             AS data_fim,
 
+                        abertura_inscricoes::text AS data_inscricao_inicio,
+
+                        fechamento_inscricoes::text AS data_inscricao_fim,
+
+                        situacao_publica,
+
+                        inscricoes_abertas,
+
+                        doacoes_abertas,
+
+                        exibir_home,
+
                         status,
 
                         valor_completo
@@ -123,10 +146,9 @@ export default async (req) => {
 
                         foto_key
 
-                    FROM acampamentos
+                    FROM acampamentos_situacao
 
-                    WHERE status =
-                        'aberto'
+                    WHERE exibir_home
 
                     ORDER BY
                         data_inicio ASC,
@@ -226,7 +248,7 @@ export default async (req) => {
             dias,
             itens
 
-        });
+        }, { headers: { "Cache-Control": "no-store" } });
 
 
     } catch (erro) {

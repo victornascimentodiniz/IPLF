@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex,nofollow">
+
+    <title>Administrar Sociedades Internas | IPLF</title>
+    <link rel="icon" href="favicon.ico?v=2" sizes="any">
+    <link rel="icon" type="image/png" sizes="192x192" href="img/ipb-favicon.png?v=2">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="home-modern.css">
+    <link rel="stylesheet" href="admin-modern.css">
+    <link rel="stylesheet" href="sociedades.css">
+</head>
+
+<body class="admin-modern-page">
+
+    <!-- TOPO -->
+    <header id="home-topbar" class="home-topbar admin-modern-topbar">
+        <div class="home-nav">
+
+            <a href="index.html" class="home-brand" aria-label="Voltar para o site">
+                <div class="home-brand-symbol">✦</div>
+
+                <div class="home-brand-text">
+                    <strong>IPLF</strong>
+                    <span>PAINEL ADMINISTRATIVO</span>
+                </div>
+            </a>
+
+            <nav class="home-menu-desktop" aria-label="Menu administrativo">
+                <a href="admin.html" class="home-nav-link">Dashboard</a>
+                <a href="admin-acampamentos.html" class="home-nav-link">Acampamentos</a>
+                <a href="admin-sociedades.html" class="home-nav-link" aria-current="page">Sociedades Internas</a>
+                <a href="index.html" class="home-nav-link">VER SITE</a>
+
+                <button
+                    type="button"
+                    id="botao-sair-admin"
+                    class="admin-logout-button">
+                    SAIR
+                </button>
+            </nav>
+
+            <button
+                type="button"
+                id="internal-menu-toggle"
+                class="home-menu-toggle"
+                aria-label="Abrir menu"
+                aria-expanded="false">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+
+        </div>
+
+        <div id="internal-mobile-menu" class="home-mobile-menu">
+            <nav>
+                <a href="admin.html">Dashboard</a>
+                <a href="admin-acampamentos.html">Acampamentos</a>
+                <a href="admin-sociedades.html" aria-current="page">Sociedades Internas</a>
+                <a href="index.html">Ver site</a>
+
+                <button
+                    type="button"
+                    class="admin-mobile-logout"
+                    data-mobile-admin-logout>
+                    SAIR
+                </button>
+            </nav>
+        </div>
+    </header>
+
+
+    <main id="painel-sociedades" class="admin-modern-main soc-admin" hidden>
+        <section class="admin-modern-hero">
+            <div class="admin-modern-container admin-modern-hero-content">
+                <span class="admin-modern-eyebrow">ÁREA RESTRITA • IPLF</span>
+                <h1>Sociedades Internas</h1>
+                <p>Atualize as informações, o histórico de diretorias e a programação de cada sociedade.</p>
+            </div>
+        </section>
+        <section class="admin-modern-container soc-admin-main">
+            <div class="soc-admin-toolbar">
+                <div>
+                    <label for="admin-sociedade">Sociedade</label>
+                    <select id="admin-sociedade"></select>
+                </div>
+                <a id="ver-sociedade-publica" class="soc-button soc-secondary" href="sociedades.html">Ver página pública</a>
+                <a href="admin-acampamentos.html" class="soc-button soc-secondary">Gerenciar acampamentos</a>
+            </div>
+            <p id="admin-soc-mensagem" class="soc-mensagem" role="status" aria-live="polite"></p>
+            <div class="soc-admin-grid">
+                <section class="soc-panel soc-admin-profile">
+                    <h2>Apresentação e história</h2>
+                    <form id="form-sociedade" class="soc-form">
+                        <label for="admin-descricao">Apresentação</label>
+                        <textarea id="admin-descricao" name="descricao" maxlength="3000" rows="4"></textarea>
+                        <label for="admin-historia">História da sociedade</label>
+                        <textarea id="admin-historia" name="historia" maxlength="10000" rows="6"></textarea>
+                        <button type="submit" class="soc-button soc-primary">Salvar informações</button>
+                    </form>
+                </section>
+                <section class="soc-panel">
+                    <div class="soc-panel-heading">
+                        <h2>Diretorias</h2>
+                        <button type="button" id="nova-diretoria" class="soc-button soc-secondary">Nova diretoria</button>
+                    </div>
+                    <form id="form-diretoria" class="soc-form">
+                        <h3 id="diretoria-form-titulo">Cadastrar diretoria</h3>
+                        <label for="diretoria-ano">Ano do mandato *</label>
+                        <input id="diretoria-ano" name="ano" type="number" min="1900" max="2200" step="1" required>
+                        <div class="soc-form-grid">
+                            <div><label for="diretoria-presidente">Presidente</label><input id="diretoria-presidente" name="presidente" maxlength="150"></div>
+                            <div><label for="diretoria-vice">Vice-presidente</label><input id="diretoria-vice" name="vice_presidente" maxlength="150"></div>
+                            <div><label for="diretoria-secretario">Secretário</label><input id="diretoria-secretario" name="secretario" maxlength="150"></div>
+                            <div><label for="diretoria-tesoureiro">Tesoureiro</label><input id="diretoria-tesoureiro" name="tesoureiro" maxlength="150"></div>
+                            <div><label for="diretoria-conselheiro">Conselheiro</label><input id="diretoria-conselheiro" name="conselheiro" maxlength="150"></div>
+                        </div>
+                        <button type="submit" class="soc-button soc-primary">Salvar diretoria</button>
+                    </form>
+                    <h3 class="soc-list-title">Mandatos cadastrados</h3>
+                    <div id="admin-diretorias"></div>
+                </section>
+                <section class="soc-panel">
+                    <div class="soc-panel-heading">
+                        <h2>Calendário</h2>
+                        <button type="button" id="nova-atividade" class="soc-button soc-secondary">Nova atividade</button>
+                    </div>
+                    <form id="form-atividade" class="soc-form">
+                        <h3 id="atividade-form-titulo">Cadastrar atividade</h3>
+                        <label for="atividade-titulo">Nome da atividade *</label>
+                        <input id="atividade-titulo" name="titulo" maxlength="150" required>
+                        <div class="soc-form-grid">
+                            <div><label for="atividade-data">Data *</label><input id="atividade-data" name="data" type="date" required></div>
+                            <div><label for="atividade-horario">Horário</label><input id="atividade-horario" name="horario" type="time"></div>
+                        </div>
+                        <label for="atividade-local">Local</label>
+                        <input id="atividade-local" name="local" maxlength="200">
+                        <label for="atividade-descricao">Descrição</label>
+                        <textarea id="atividade-descricao" name="descricao" rows="3" maxlength="3000"></textarea>
+                        <label for="atividade-status">Situação</label>
+                        <select id="atividade-status" name="status"><option value="programada">Programada</option><option value="realizada">Realizada</option><option value="cancelada">Cancelada</option></select>
+                        <button type="submit" class="soc-button soc-primary">Salvar atividade</button>
+                    </form>
+                    <div class="soc-panel-heading soc-list-title">
+                        <h3>Atividades cadastradas</h3>
+                        <select id="filtro-atividades" aria-label="Filtrar atividades"><option value="todas">Todas</option><option value="programada">Programadas</option><option value="realizada">Realizadas</option><option value="cancelada">Canceladas</option></select>
+                    </div>
+                    <div id="admin-atividades"></div>
+                </section>
+            </div>
+        </section>
+    </main>
+    <p id="admin-carregando" role="status" class="soc-admin-loading">Verificando sessão administrativa...</p>
+    <script src="internal-nav.js"></script>
+    <script src="sociedades-ui.js"></script>
+    <script src="admin-sociedades.js"></script>
+</body>
+</html>

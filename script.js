@@ -1,6 +1,8 @@
 console.log("Página do acampamento IPLF carregada.");
 
 let acampamentoAtualId = null;
+let inscricoesAbertas = false;
+let doacoesAbertas = false;
 
 
 // =====================================================
@@ -264,9 +266,10 @@ async function carregarAcampamento() {
             acampamento.id;
 
 
-        atualizarCabecalho(
-            acampamento
-        );
+        atualizarCabecalho(acampamento);
+        inscricoesAbertas = acampamento.inscricoes_abertas === true;
+        doacoesAbertas = acampamento.doacoes_abertas === true;
+        atualizarDisponibilidade(acampamento);
 
 
         renderizarDias(
@@ -331,6 +334,32 @@ async function carregarAcampamento() {
 // =====================================================
 // CABEÇALHO
 // =====================================================
+
+function atualizarDisponibilidade(acampamento) {
+    const situacao = document.getElementById("situacao-acampamento");
+    if (situacao) situacao.textContent = rotuloSituacao(acampamento.situacao_publica);
+    const formulario = document.getElementById("form-inscricao");
+    if (formulario) {
+        formulario.style.display = inscricoesAbertas ? "" : "none";
+        formulario.querySelectorAll("input, button").forEach(el => el.disabled = !inscricoesAbertas);
+    }
+    const aviso = document.getElementById("aviso-inscricoes");
+    if (aviso) aviso.textContent = inscricoesAbertas ? "" : eventoArquivado(acampamento) ? "Este evento foi encerrado. Informações disponíveis somente para consulta." : acampamento.situacao_publica === "em_breve" ? "Inscrições previstas para " + formatarData(acampamento.data_inscricao_inicio) + "." : "Inscrições encerradas.";
+    const tituloFormulario = document.querySelector("#inscricao .public-form-heading h3");
+    if (tituloFormulario) tituloFormulario.textContent = inscricoesAbertas ? "Seus dados" : "Situação das inscrições";
+    const etiquetaFormulario = document.querySelector("#inscricao .public-form-heading span");
+    if (etiquetaFormulario) etiquetaFormulario.textContent = inscricoesAbertas ? "FORMULÁRIO DE INSCRIÇÃO" : "CONSULTA";
+    const tituloInscricao = document.querySelector("#inscricao .titulo-secao h2");
+    if (tituloInscricao) tituloInscricao.textContent = inscricoesAbertas ? "Faça sua inscrição" : "Informações do evento";
+    const textoInscricao = document.querySelector("#inscricao .titulo-secao p");
+    if (textoInscricao) textoInscricao.hidden = !inscricoesAbertas;
+    const notaInscricao = document.querySelector("#inscricao .public-side-note");
+    if (notaInscricao) notaInscricao.hidden = !inscricoesAbertas;
+    const tituloDoacoes = document.querySelector("#doacoes .titulo-secao h2");
+    if (tituloDoacoes) tituloDoacoes.textContent = doacoesAbertas ? "Faça uma doação" : "Itens e doações do evento";
+    const textoDoacoes = document.querySelector("#doacoes .titulo-secao p");
+    if (textoDoacoes && !doacoesAbertas) textoDoacoes.textContent = "Doações indisponíveis. Consulte as quantidades registradas.";
+}
 
 function atualizarCabecalho(
     acampamento
@@ -823,12 +852,12 @@ function renderizarItens(
                             data-unidade="${escaparAtributo(
                                 item.unidade
                             )}"
-                            ${concluido ? "disabled" : ""}>
+                            ${concluido || !doacoesAbertas ? "disabled" : ""}>
 
                             ${
                                 concluido
                                     ? "META ATINGIDA"
-                                    : "VOU DOAR"
+                                    : doacoesAbertas ? "VOU DOAR" : "DOAÇÕES INDISPONÍVEIS"
                             }
 
                         </button>
@@ -924,6 +953,11 @@ function configurarFormularioInscricao() {
             mensagem.textContent =
                 "";
 
+
+            if (!inscricoesAbertas) {
+                mensagem.textContent = "As inscrições estão indisponíveis.";
+                return;
+            }
 
             if (!acampamentoAtualId) {
 
@@ -1294,6 +1328,11 @@ function configurarFormularioDoacao() {
             mensagem.textContent =
                 "";
 
+
+            if (!doacoesAbertas) {
+                mensagem.textContent = "As doações estão indisponíveis.";
+                return;
+            }
 
             const itemId =
                 document.getElementById(

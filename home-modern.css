@@ -4132,3 +4132,25 @@ span:nth-child(3) {
     }
 
 }
+/* Situação e período dos acampamentos */
+.modern-camp-status.is-archived {
+    background: #444e49;
+    color: #fff;
+}
+.modern-camp-status.is-upcoming {
+    background: #f1dfb3;
+    color: #163b2e;
+}
+.modern-camp-registration-period {
+    margin: 12px 0;
+    font-size: 0.86rem;
+    color: #446156;
+}
+
+/* O novo item das Sociedades Internas precisa de espaço na navegação. */
+.home-nav-link { white-space: nowrap; }
+.home-nav-link[aria-current="page"] { color: #ead497; }
+@media (max-width: 1180px) {
+    .home-menu-desktop { display: none; }
+    .home-menu-toggle { display: block; }
+}

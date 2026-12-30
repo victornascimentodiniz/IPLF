@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Sociedades Internas | IPLF</title>
+    <link rel="icon" href="favicon.ico?v=2" sizes="any">
+    <link rel="icon" type="image/png" sizes="192x192" href="img/ipb-favicon.png?v=2">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="home-modern.css">
+    <link rel="stylesheet" href="internal-modern.css">
+    <link rel="stylesheet" href="sociedades.css">
+</head>
+
+<body class="internal-public-page">
+
+    <!-- TOPBAR -->
+    <header id="home-topbar" class="home-topbar">
+        <div class="home-nav">
+
+            <a href="index.html" class="home-brand">
+                <div class="home-brand-symbol">✦</div>
+
+                <div class="home-brand-text">
+                    <strong>IPLF</strong>
+                    <span>IGREJA PRESBITERIANA</span>
+                </div>
+            </a>
+
+            <nav class="home-menu-desktop" aria-label="Menu principal">
+                <a href="index.html" class="home-nav-link">Início</a>
+                <a href="sociedades.html" class="home-nav-link" aria-current="page">Sociedades Internas</a>
+                <a href="acampamentos.html" class="home-nav-link">Acampamentos</a>
+                <a href="index.html#comunidade" class="home-nav-link">A Igreja</a>
+                <a href="index.html#lideranca" class="home-nav-link">Liderança</a>
+                <a href="index.html#contato" class="home-nav-link">Contato</a>
+
+                <button
+                    type="button"
+                    class="home-admin-button"
+                    data-admin-login>
+                    ADMIN
+                </button>
+            </nav>
+
+            <button
+                type="button"
+                id="internal-menu-toggle"
+                class="home-menu-toggle"
+                aria-label="Abrir menu"
+                aria-expanded="false">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+
+        <div id="internal-mobile-menu" class="home-mobile-menu">
+            <nav>
+                <a href="index.html">Início</a>
+                <a href="sociedades.html" aria-current="page">Sociedades Internas</a>
+                <a href="acampamentos.html">Acampamentos</a>
+                <a href="index.html#comunidade">A Igreja</a>
+                <a href="index.html#lideranca">Liderança</a>
+                <a href="index.html#contato">Contato</a>
+
+                <button
+                    type="button"
+                    class="home-mobile-admin"
+                    data-admin-login>
+                    ÁREA ADMINISTRATIVA
+                </button>
+            </nav>
+        </div>
+    </header>
+
+
+    <section class="camps-list-hero sociedades-hero">
+        <div class="internal-container">
+            <span>IGREJA PRESBITERIANA DE LAGOA FORMOSA</span>
+            <h1>Sociedades Internas</h1>
+            <p>Conheça os grupos que servem à nossa igreja, suas diretorias e as atividades programadas.</p>
+        </div>
+    </section>
+    <main class="sociedades-main internal-container">
+        <p id="sociedades-mensagem" role="status" class="soc-mensagem">Carregando sociedades...</p>
+        <div id="sociedades-lista" class="sociedade-seletor" aria-label="Escolher sociedade"></div>
+        <section id="detalhes-sociedade" class="soc-detalhes" hidden aria-labelledby="sociedade-nome">
+            <div class="soc-section-heading soc-branded-heading">
+                <div id="sociedade-logo" aria-hidden="true"></div>
+                <div>
+                    <span id="sociedade-sigla" class="soc-kicker"></span>
+                    <h2 id="sociedade-nome"></h2>
+                </div>
+            </div>
+            <div class="soc-public-intro">
+                <article class="soc-panel">
+                    <h3>Sobre a sociedade</h3>
+                    <p id="sociedade-descricao" class="soc-prosa"></p>
+                    <div id="sociedade-historia-bloco" hidden>
+                        <h4>História</h4>
+                        <p id="sociedade-historia" class="soc-prosa"></p>
+                    </div>
+                </article>
+                <article class="soc-panel">
+                    <div class="soc-panel-heading">
+                        <h3>Diretoria atual</h3>
+                        <span id="diretoria-ano-atual" class="soc-tag"></span>
+                    </div>
+                    <div id="diretoria-atual"></div>
+                </article>
+            </div>
+            <section class="soc-panel soc-spaced" aria-labelledby="historico-titulo">
+                <div class="soc-panel-heading">
+                    <h3 id="historico-titulo">Histórico de diretorias</h3>
+                </div>
+                <div id="diretorias-historico"></div>
+            </section>
+            <section class="soc-panel soc-spaced" aria-labelledby="calendario-titulo">
+                <div class="soc-panel-heading">
+                    <div>
+                        <h3 id="calendario-titulo">Calendário de atividades</h3>
+                        <p class="soc-muted">Selecione um dia destacado para consultar suas programações.</p>
+                    </div>
+                    <button id="calendario-hoje" type="button" class="soc-button soc-secondary">Hoje</button>
+                </div>
+                <div class="soc-calendar-layout">
+                    <div>
+                        <div class="soc-calendar-nav">
+                            <button id="mes-anterior" type="button" class="soc-icon-button" aria-label="Mês anterior">‹</button>
+                            <h4 id="calendario-mes" aria-live="polite"></h4>
+                            <button id="mes-proximo" type="button" class="soc-icon-button" aria-label="Próximo mês">›</button>
+                        </div>
+                        <div id="calendario-grid" class="soc-calendar-grid" aria-label="Calendário mensal"></div>
+                        <div class="soc-calendar-legend"><span></span> Dia com atividade</div>
+                    </div>
+                    <div class="soc-agenda">
+                        <div class="soc-panel-heading">
+                            <h4 id="agenda-titulo">Atividades do mês</h4>
+                            <button id="limpar-dia" type="button" class="soc-link-button" hidden>Ver mês inteiro</button>
+                        </div>
+                        <div id="agenda-lista"></div>
+                    </div>
+                </div>
+            </section>
+            <section class="soc-public-intro soc-spaced">
+                <article class="soc-panel">
+                    <h3>Próximas atividades</h3>
+                    <div id="atividades-proximas"></div>
+                </article>
+                <article class="soc-panel">
+                    <h3>Atividades anteriores</h3>
+                    <div id="atividades-anteriores"></div>
+                </article>
+            </section>
+        </section>
+    </main>
+
+    <!-- LOGIN ADMIN -->
+    <div id="modal-login-admin" class="modal-login-admin">
+
+        <div class="login-admin-box">
+
+            <button
+                type="button"
+                id="fechar-login-admin"
+                class="fechar-login-admin">
+                ×
+            </button>
+
+            <div class="icone-login-admin">
+                ✦
+            </div>
+
+            <span class="login-admin-subtitulo">
+                ÁREA RESTRITA
+            </span>
+
+            <h2>Acesso Administrativo</h2>
+
+            <p>
+                Digite a senha para acessar
+                o painel de administração.
+            </p>
+
+            <form id="form-login-admin">
+
+                <div class="grupo-formulario">
+                    <label for="senha-admin">
+                        Senha
+                    </label>
+
+                    <input
+                        type="password"
+                        id="senha-admin"
+                        placeholder="Digite a senha"
+                        autocomplete="current-password"
+                        required>
+                </div>
+
+                <button
+                    type="submit"
+                    class="botao-enviar">
+                    ENTRAR
+                </button>
+
+                <div
+                    id="mensagem-login-admin"
+                    class="mensagem-formulario">
+                </div>
+
+            </form>
+        </div>
+    </div>
+
+
+    <!-- FOOTER -->
+    <footer class="internal-footer">
+        <div class="internal-container internal-footer-grid">
+
+            <div class="internal-footer-brand">
+                <div class="internal-footer-symbol">✦</div>
+
+                <div>
+                    <strong>IPLF</strong>
+                    <span>IGREJA PRESBITERIANA</span>
+                </div>
+            </div>
+
+            <span>
+                © 2026 • Uma comunidade para caminhar em fé.
+            </span>
+
+        </div>
+    </footer>
+
+
+    <script src="internal-nav.js"></script>
+    <script src="admin-login.js"></script>
+    <script src="sociedades-ui.js"></script>
+    <script src="sociedades.js"></script>
+
+</body>
+</html>

@@ -47,46 +47,17 @@ async function carregarAcampamentosPublicos() {
                 : [];
 
 
-        if (!acampamentos.length) {
-
-            area.innerHTML = `
-
-                <div class="modern-empty">
-
-                    <span style="
-                        font-family: Fraunces, serif;
-                        color:#d4b56c;
-                        font-size:55px;
-                    ">
-                        ✦
-                    </span>
-
-                    <strong style="
-                        color:#06231c;
-                        font-size:18px;
-                    ">
-                        Nenhum acampamento disponível
-                    </strong>
-
-                    <span>
-                        No momento não existem inscrições abertas.
-                    </span>
-
-                </div>
-
-            `;
-
-            return;
+        const proximos = acampamentos.filter(a => !eventoArquivado(a));
+        const historico = acampamentos.filter(eventoArquivado);
+        const areaHistorico = document.getElementById("historico-acampamentos");
+        function listar(lista, vazio) {
+            return lista.length
+                ? lista.map(criarCardAcampamentoPublico).join("")
+                : '<div class="modern-empty"><strong>' + vazio + '</strong></div>';
         }
-
-
-        area.innerHTML =
-            acampamentos
-            .map(
-                criarCardAcampamentoPublico
-            )
-            .join("");
-
+        area.innerHTML = listar(proximos, "Nenhum acampamento programado no momento.");
+        if (areaHistorico)
+            areaHistorico.innerHTML = listar(historico, "Nenhum evento encerrado disponível.");
 
     } catch (erro) {
 
@@ -96,6 +67,8 @@ async function carregarAcampamentosPublicos() {
         );
 
 
+        const areaHistorico = document.getElementById("historico-acampamentos");
+        if (areaHistorico) areaHistorico.innerHTML = "<p>Histórico indisponível. Tente novamente.</p>";
         area.innerHTML = `
 
             <div class="modern-empty">
@@ -296,8 +269,8 @@ function criarCardAcampamentoPublico(
 
                 ${fotoHtml}
 
-                <div class="modern-camp-status">
-                    INSCRIÇÕES ABERTAS
+                <div class="modern-camp-status ${eventoArquivado(acampamento) ? "is-archived" : acampamento.situacao_publica === "em_breve" ? "is-upcoming" : ""}">
+                    ${rotuloSituacao(acampamento.situacao_publica).toUpperCase()}
                 </div>
 
             </div>
@@ -369,20 +342,9 @@ function criarCardAcampamentoPublico(
                 }
 
 
+                ${!eventoArquivado(acampamento) ? `<p class="modern-camp-registration-period">Inscrições: ${formatarPeriodo(acampamento.data_inscricao_inicio, acampamento.data_inscricao_fim)}</p>` : ""}
                 <div class="modern-camp-actions">
-
-                    <a
-                        href="acampamento.html?id=${encodeURIComponent(id)}&aba=inscricao"
-                        class="modern-camp-register">
-                        INSCREVA-SE
-                    </a>
-
-                    <a
-                        href="acampamento.html?id=${encodeURIComponent(id)}&aba=doacoes"
-                        class="modern-camp-donate">
-                        FAÇA UMA DOAÇÃO
-                    </a>
-
+                    ${acoesAcampamento(acampamento)}
                 </div>
 
             </div>

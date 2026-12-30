@@ -461,7 +461,7 @@ async function carregarAcampamentosHome() {
 
         const resposta =
             await fetch(
-                "/api/acampamentos-publicos"
+                "/api/acampamentos-publicos?home=1"
             );
 
 
@@ -519,8 +519,7 @@ async function carregarAcampamentosHome() {
                     </strong>
 
                     <span>
-                        No momento não existem
-                        inscrições abertas.
+                        No momento não há acampamentos em destaque. Consulte o histórico na página de acampamentos.
                     </span>
 
                 </div>
@@ -836,9 +835,9 @@ function criarCardAcampamento(
                 ${fotoHtml}
 
 
-                <div class="modern-camp-status">
+                <div class="modern-camp-status ${eventoArquivado(acampamento) ? "is-archived" : acampamento.situacao_publica === "em_breve" ? "is-upcoming" : ""}">
 
-                    INSCRIÇÕES ABERTAS
+                    ${rotuloSituacao(acampamento.situacao_publica).toUpperCase()}
 
                 </div>
 
@@ -935,29 +934,9 @@ function criarCardAcampamento(
                 }
 
 
+                ${!eventoArquivado(acampamento) ? `<p class="modern-camp-registration-period">Inscrições: ${formatarPeriodo(acampamento.data_inscricao_inicio, acampamento.data_inscricao_fim)}</p>` : ""}
                 <div class="modern-camp-actions">
-
-
-                    <a
-                        href="acampamento.html?id=${encodeURIComponent(id)}&aba=inscricao"
-                        class="modern-camp-register"
-                    >
-
-                        INSCREVA-SE
-
-                    </a>
-
-
-                    <a
-                        href="acampamento.html?id=${encodeURIComponent(id)}&aba=doacoes"
-                        class="modern-camp-donate"
-                    >
-
-                        FAÇA UMA DOAÇÃO
-
-                    </a>
-
-
+                    ${acoesAcampamento(acampamento)}
                 </div>
 
 

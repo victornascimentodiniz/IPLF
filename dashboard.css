@@ -1,0 +1,97 @@
+/* IPLF — dashboard administrativo, em continuidade com o tema institucional. */
+.dash[hidden], .dash [hidden], #dash-carregando[hidden] { display:none!important; }
+.dash-hero { background:radial-gradient(ellipse at 93% 0, #275c45 0, transparent 45%),linear-gradient(115deg,#06231c,#123e30);color:#fff;padding:38px 0 48px; }
+.dash-hero-content { display:flex;align-items:flex-end;justify-content:space-between;gap:24px; }
+.dash-date { color:#d8c18b;font-size:13px;margin:0 0 12px;text-transform:capitalize; }
+.dash-hero h1 { font:600 clamp(33px,4vw,49px)/1.12 "Fraunces",Georgia,serif;margin:0 0 10px;color:#fff; }
+.dash-hero p:not(.dash-date) { margin:0;color:#cadbd1;line-height:1.5; }
+.dash-quick { display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end; }
+.dash-button,.dash-light-button,.dash-outline-button,.dash-secondary-button { display:inline-flex;align-items:center;justify-content:center;min-height:42px;padding:10px 16px;border-radius:7px;font-size:13px;font-weight:700;text-decoration:none;line-height:1.4;cursor:pointer;border:1px solid transparent; }
+.dash-light-button { background:#e5cf99;color:#102e24; }
+.dash-outline-button { color:#fff;border-color:#9ab0a3;background:transparent; }
+.dash-button { background:#123e30;color:#fff; }
+.dash-secondary-button { background:#fff;color:#123e30;border-color:#dbe4de; }
+.dash-button:hover,.dash-light-button:hover,.dash-outline-button:hover,.dash-secondary-button:hover { filter:brightness(.95); }
+.dash-button:disabled { opacity:.6;cursor:wait; }
+.dash-content { padding:30px 0 64px;display:flex;flex-direction:column;gap:30px; }
+.dash-section-heading { display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:15px; }
+.dash-section-heading h2 { font:600 25px/1.25 "Fraunces",Georgia,serif;letter-spacing:-.02em;color:#12372b;margin:0; }
+.dash-section-heading p { font-size:13px;color:#61746b;margin:5px 0 0;line-height:1.45; }
+.dash-text-link { color:#24563f;font-size:13px;font-weight:700;text-decoration:none;text-align:right; }
+.dash-text-link:hover { text-decoration:underline; }
+.dash-stats,.dash-sociedades { display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px; }
+.dash-stat { min-width:0;border:1px solid #dbe5df;background:#fff;padding:23px;border-radius:13px;display:flex;flex-direction:column;min-height:154px;box-shadow:0 7px 22px #123e3007; }
+.dash-stat span { font-size:14px;color:#536c5e;font-weight:700; }
+.dash-stat strong { font:600 clamp(36px,5vw,50px)/1.15 "DM Sans",sans-serif;letter-spacing:-.05em;color:#123e30;margin:10px 0 8px;font-variant-numeric:tabular-nums; }
+.dash-stat small { font-size:12px;color:#657d6e;margin-top:auto;line-height:1.4; }
+.dash-stat-primary { background:#123e30;border-color:#123e30; }
+.dash-stat-primary span,.dash-stat-primary small { color:#b7d0c1; }
+.dash-stat-primary strong { color:#fff; }
+.dash-panel,.dash-soc-card { background:#fff;border:1px solid #dbe5df;border-radius:13px;padding:22px;min-width:0;box-shadow:0 7px 22px #123e3007; }
+.dash-editor { margin-top:14px; }
+.dash-editor summary { color:#123e30;font-size:14px;font-weight:700;cursor:pointer; }
+.dash-editor:not([open]) { padding:13px 17px; }
+.dash-form { margin-top:15px; }
+.dash-form p { color:#61746b;font-size:13px;line-height:1.6;margin:0 0 15px; }
+.dash-form-grid { display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px; }
+.dash-form label { display:flex;flex-direction:column;gap:6px;font-size:13px;color:#244c3a;font-weight:700;min-width:0; }
+.dash-form input { min-width:0;width:100%;padding:11px 12px;border:1px solid #dbe5df;border-radius:7px;background:#f9fbf9;color:#123e30; }
+.dash-form-actions { display:flex;gap:10px;flex-wrap:wrap;margin-top:17px; }
+.dash-soc-card { display:flex;flex-direction:column;gap:15px; }
+.dash-soc-top { display:flex;align-items:center;gap:13px;min-width:0; }
+.dash-soc-logo { width:64px;height:64px;object-fit:contain;background:#fff;flex:0 0 64px; }
+.dash-soc-top h3 { margin:0;color:#123e30;font-size:20px; }
+.dash-soc-top p { font-size:12px;color:#61746b;line-height:1.4;margin:4px 0 0;overflow-wrap:anywhere; }
+.dash-soc-president { font-size:13px;color:#526c5d;margin:0;line-height:1.5;overflow-wrap:anywhere; }
+.dash-soc-president strong { color:#183d2e; }
+.dash-soc-numbers { display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;border-top:1px solid #e5ebe7;padding-top:15px;margin:0; }
+.dash-soc-numbers div { display:flex;flex-direction:column;min-width:0;gap:5px; }
+.dash-soc-numbers dt { font-size:11px;color:#61746b;line-height:1.4;overflow-wrap:anywhere; }
+.dash-soc-numbers dd { order:-1;font-weight:700;font-size:23px;color:#123e30;margin:0;font-variant-numeric:tabular-nums; }
+.dash-soc-card .dash-text-link { align-self:flex-start;margin-top:auto;text-align:left; }
+.dash-bottom { display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:16px;align-items:start; }
+.dash-agenda { display:flex;flex-direction:column; }
+.dash-agenda-item { display:flex;align-items:center;gap:14px;border-top:1px solid #e5ebe7;padding:13px 0; }
+.dash-agenda-item:first-child { border-top:0;padding-top:4px; }
+.dash-agenda-item:last-child { padding-bottom:0; }
+.dash-agenda-date { background:#edf4ef;border-radius:9px;width:54px;height:60px;flex:0 0 54px;display:flex;align-items:center;justify-content:center;flex-direction:column;color:#123e30; }
+.dash-agenda-date strong { font-size:21px;line-height:1; }
+.dash-agenda-date small { font-size:11px;text-transform:uppercase;margin-top:4px; }
+.dash-agenda-info { min-width:0;flex:1; }
+.dash-agenda-info h3 { color:#173f2e;font-size:14px;line-height:1.4;overflow-wrap:anywhere;margin:0 0 5px; }
+.dash-agenda-info p { margin:0;color:#61746b;font-size:12px;line-height:1.4;overflow-wrap:anywhere; }
+.dash-agenda-sigla { background:#f3f1e9;color:#785e29;border-radius:12px;flex:0 0 auto;padding:5px 9px;font-size:11px;font-weight:700; }
+.dash-event-metrics { margin:0; }
+.dash-event-metrics div { display:flex;align-items:center;justify-content:space-between;gap:15px;border-top:1px solid #e5ebe7;padding:13px 0; }
+.dash-event-metrics div:last-child { padding-bottom:0; }
+.dash-event-metrics dt { font-size:13px;color:#526c5d;line-height:1.45; }
+.dash-event-metrics dd { font-size:20px;color:#123e30;font-weight:700;margin:0;font-variant-numeric:tabular-nums; }
+.dash-empty { color:#61746b;background:#f3f7f4;padding:15px;border-radius:8px;font-size:13px;line-height:1.5;margin:0; }
+.dash-message { margin:0; }
+.dash-message:empty { display:none; }
+.dash-form .dash-message:not(:empty) { margin-top:15px; }
+.dash-message:not(:empty) { color:#23583e;background:#e2f1e6;padding:13px 17px;border-radius:8px;font-size:14px; }
+.dash-message.is-error { color:#922f2a;background:#f8e8e5; }
+.dash-loading { padding:125px 24px 30px;text-align:center;color:#61746b; }
+.dash :focus-visible { outline:2px solid #bc9c57;outline-offset:3px; }
+@media(max-width:960px) {
+    .dash-hero-content { align-items:flex-start;flex-direction:column; }
+    .dash-quick { justify-content:flex-start; }
+    .dash-bottom { grid-template-columns:1fr; }
+    .dash-sociedades { grid-template-columns:1fr; }
+    .dash-soc-logo { width:72px;height:72px; }
+}
+@media(max-width:650px) {
+    .dash-hero { padding:26px 0 30px; }
+    .dash-content { padding:20px 0 40px;gap:22px; }
+    .dash-stats { grid-template-columns:repeat(2,minmax(0,1fr));gap:9px; }
+    .dash-stat-primary { grid-column:1/-1; }
+    .dash-stat { padding:14px;min-height:130px; }
+    .dash-stat strong { font-size:37px; }
+    .dash-section-heading { align-items:flex-start;flex-wrap:wrap; }
+    .dash-section-heading h2 { font-size:23px; }
+    .dash-form-grid { grid-template-columns:1fr; }
+    .dash-panel,.dash-soc-card { padding:16px; }
+    .dash-quick { width:100%; }
+    .dash-quick a { flex:1 1 140px; }
+}

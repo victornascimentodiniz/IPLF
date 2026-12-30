@@ -523,31 +523,7 @@ function renderizarListaAcampamentos() {
         acampamentos.map(
             acampamento => {
 
-                let statusTexto =
-                    "Rascunho";
-
-
-                if (
-                    acampamento.status ===
-                    "aberto"
-                ) {
-
-                    statusTexto =
-                        "Inscrições abertas";
-
-                }
-
-
-                if (
-                    acampamento.status ===
-                    "encerrado"
-                ) {
-
-                    statusTexto =
-                        "Encerrado";
-
-                }
-
+                const statusTexto = rotuloSituacao(acampamento.situacao_publica || acampamento.status);
 
                 const ativo =
                     acampamentoAtual &&
@@ -984,6 +960,9 @@ function preencherFormulario(
     );
 
 
+    definirValor("acampamento-inscricao-inicio", acampamento.data_inscricao_inicio);
+    definirValor("acampamento-inscricao-fim", acampamento.data_inscricao_fim);
+
     definirValor(
         "valor-completo",
         acampamento.valor_completo
@@ -1154,6 +1133,9 @@ async function salvarAcampamento(
             obterValor(
                 "acampamento-data-fim"
             ),
+
+        inscricaoInicio: obterValor("acampamento-inscricao-inicio"),
+        inscricaoFim: obterValor("acampamento-inscricao-fim"),
 
         valorCompleto:
             valorOuNull(

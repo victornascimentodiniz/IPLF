@@ -100,10 +100,11 @@ export default async (req) => {
 
         const acampamento = await client.query(
             `
-            SELECT id
-            FROM acampamentos
-            WHERE id = $1
-              AND status = 'aberto'
+            SELECT a.id
+            FROM acampamentos a
+            JOIN acampamentos_situacao s ON s.id = a.id
+            WHERE a.id = $1 AND s.inscricoes_abertas
+            FOR UPDATE OF a
             `,
             [acampamentoId]
         );

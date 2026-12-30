@@ -107,6 +107,10 @@ export default async (req, context) => {
                     data_fim::text
                         AS data_fim,
 
+                    abertura_inscricoes::text AS data_inscricao_inicio,
+                    fechamento_inscricoes::text AS data_inscricao_fim,
+                    situacao_publica,
+
                     status,
 
                     valor_completo
@@ -125,7 +129,7 @@ export default async (req, context) => {
 
                     foto_key
 
-                FROM acampamentos
+                FROM acampamentos_situacao
 
                 WHERE id = ${id}
 
